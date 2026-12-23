@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Louis Tang - AI builder, creative technologist, and automation maker." />
+    <title>Louis Tang | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #13202f;
+        --ink-soft: #415164;
+        --line: rgba(19, 32, 47, 0.16);
+        --card: rgba(255, 255, 255, 0.74);
+        --accent: #ff6a3d;
+        --accent-2: #0c8b73;
+        --accent-3: #ffcc4d;
+        --shadow: 0 22px 58px rgba(13, 20, 32, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1000px 500px at -10% -10%, rgba(255, 106, 61, 0.28), transparent 70%),
+          radial-gradient(800px 400px at 110% 0%, rgba(12, 139, 115, 0.22), transparent 64%),
+          linear-gradient(150deg, #f7f3e8 0%, #e8f4ef 47%, #f8f5ee 100%);
+      }
+
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.11;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='%2313202f' fill-opacity='0.14'%3E%3Ccircle cx='16' cy='24' r='1.1'/%3E%3Ccircle cx='44' cy='101' r='1'/%3E%3Ccircle cx='89' cy='36' r='0.9'/%3E%3Ccircle cx='120' cy='73' r='1'/%3E%3Ccircle cx='136' cy='16' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      .wrap {
+        width: min(1080px, 92vw);
+        margin: 0 auto;
+        padding: 1.3rem 0 4rem;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin-bottom: 0.9rem;
+        padding: 0.55rem 0.2rem;
+      }
+
+      .brand {
+        font-size: 0.84rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.2rem;
+        background: rgba(255, 255, 255, 0.66);
+      }
+
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--ink-soft);
+        border-radius: 999px;
+        padding: 0.38rem 0.7rem;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.78rem;
+      }
+
+      .lang-btn.active {
+        color: #fff;
+        background: linear-gradient(135deg, var(--accent) 0%, #ff8f54 100%);
+      }
+
+      .hero {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        box-shadow: var(--shadow);
+        padding: clamp(1.05rem, 2.2vw, 1.6rem);
+      }
+
+      .hero-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .status {
+        font-size: 0.77rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      h1 {
+        margin: 0.8rem 0 1rem;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        line-height: 0.98;
+        font-weight: 400;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--ink-soft);
+        max-width: 68ch;
+        line-height: 1.6;
+      }
+
+      .hero-links {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        margin-top: 1.2rem;
+      }
+
+      .btn {
+        text-decoration: none;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-weight: 650;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.82);
+        padding: 0.62rem 0.98rem;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 22px rgba(12, 139, 115, 0.2);
+      }
+
+      .btn.primary {
+        border-color: transparent;
+        color: #fff;
+        background: linear-gradient(135deg, var(--accent) 0%, #ff9657 100%);
+      }
+
+      .section {
+        margin-top: 1.35rem;
+      }
+
+      .section-title {
+        margin: 0 0 0.75rem;
+        font-size: 1.2rem;
+      }
+
+      .grid {
+        display: grid;
+        gap: 0.8rem;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 12px 30px rgba(21, 33, 47, 0.11);
+        padding: 1rem;
+      }
+
+      .card h3 {
+        margin: 0 0 0.5rem;
+      }
+
+      .muted {
+        margin: 0;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+
+      #repoGrid .repo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .repo-link {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .repo-link:hover {
+        color: var(--accent-2);
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.34rem;
+      }
+
+      .pill {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        padding: 0.12rem 0.5rem;
+        color: var(--ink-soft);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+
+      .contact-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .contact-item a {
+        color: var(--ink);
+      }
+
+      .footer {
+        margin-top: 1.8rem;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fadeUp 680ms ease forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 90ms;
+      }
+
+      .delay-2 {
+        animation-delay: 160ms;
+      }
+
+      .delay-3 {
+        animation-delay: 220ms;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .wrap {
+          padding: 1rem 0 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main class="wrap">
+      <header class="topbar fade-up">
+        <div class="brand">Louis Tang · Portfolio</div>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh">中文</button>
+        </div>
+      </header>
+
+      <section class="hero fade-up delay-1">
+        <div class="hero-head">
+          <div class="status" data-i18n="tagline">Personal Site</div>
+          <div class="status" id="repoStatus">Loading repositories...</div>
+        </div>
+        <h1 data-i18n="heroTitle">Louis Tang builds with AI and code.</h1>
+        <p class="lead" data-i18n="heroLead">
+          I design practical AI workflows, automation tools, and creative web experiences that turn ideas into working products.
+        </p>
+        <div class="hero-links">
+          <a class="btn primary" href="https://github.com/louistang988-ai" target="_blank" rel="noreferrer" data-i18n="viewGithub">View GitHub</a>
+          <a class="btn" href="#repos" data-i18n="jumpRepos">Jump to Repositories</a>
+        </div>
+      </section>
+
+      <section class="section fade-up delay-2" id="about">
+        <h2 class="section-title" data-i18n="aboutTitle">About</h2>
+        <article class="card">
+          <p class="muted" data-i18n="aboutBody">
+            I focus on building useful things fast: AI agents, content pipelines, and websites that are easy to maintain.
+            This page auto-syncs my public repositories so collaborators can follow what I am shipping.
+          </p>
+        </article>
+      </section>
+
+      <section class="section fade-up delay-2">
+        <h2 class="section-title" data-i18n="servicesTitle">Services</h2>
+        <div class="grid">
+          <article class="card">
+            <h3 data-i18n="service1Title">AI Automation</h3>
+            <p class="muted" data-i18n="service1Body">MCP workflows, prompt engineering pipelines, and tool-based assistants.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="service2Title">Video + Creative Tech</h3>
+            <p class="muted" data-i18n="service2Body">Scripted edits, subtitle pipelines, and motion assets for social media.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="service3Title">Web Experiences</h3>
+            <p class="muted" data-i18n="service3Body">Interactive microsites, campaign pages, and polished product showcases.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section fade-up delay-3" id="repos">
+        <h2 class="section-title" data-i18n="repoTitle">Repositories</h2>
+        <div class="grid" id="repoGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section fade-up delay-3" id="contact">
+        <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+        <div class="card contact-grid">
+          <div class="contact-item">
+            <strong data-i18n="contactGithubLabel">GitHub</strong>
+            <a href="https://github.com/louistang988-ai" target="_blank" rel="noreferrer">github.com/louistang988-ai</a>
+          </div>
+          <div class="contact-item">
+            <strong data-i18n="contactEmailLabel">Email</strong>
+            <a href="mailto:hello@louistang.dev">hello@louistang.dev</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer fade-up delay-3" data-i18n="footerText">Last updated automatically in your browser via GitHub API.</p>
+    </main>
+
+    <script>
+      const USERNAME = "louistang988-ai";
+      const repoGrid = document.getElementById("repoGrid");
+      const repoStatus = document.getElementById("repoStatus");
+      const langButtons = document.querySelectorAll("[data-lang-btn]");
+
+      const translations = {
+        en: {
+          pageTitle: "Louis Tang | Portfolio",
+          tagline: "Personal Site",
+          heroTitle: "Louis Tang builds with AI and code.",
+          heroLead: "I design practical AI workflows, automation tools, and creative web experiences that turn ideas into working products.",
+          viewGithub: "View GitHub",
+          jumpRepos: "Jump to Repositories",
+          aboutTitle: "About",
+          aboutBody: "I focus on building useful things fast: AI agents, content pipelines, and websites that are easy to maintain. This page auto-syncs my public repositories so collaborators can follow what I am shipping.",
+          servicesTitle: "Services",
+          service1Title: "AI Automation",
+          service1Body: "MCP workflows, prompt engineering pipelines, and tool-based assistants.",
+          service2Title: "Video + Creative Tech",
+          service2Body: "Scripted edits, subtitle pipelines, and motion assets for social media.",
+          service3Title: "Web Experiences",
+          service3Body: "Interactive microsites, campaign pages, and polished product showcases.",
+          repoTitle: "Repositories",
+          contactTitle: "Contact",
+          contactGithubLabel: "GitHub",
+          contactEmailLabel: "Email",
+          footerText: "Last updated automatically in your browser via GitHub API.",
+          repoLoading: "Loading repositories...",
+          repoCount: (count) => `${count} public repos`,
+          repoNone: "No public repositories yet",
+          noDesc: "No description yet.",
+          updatedOn: (date) => `Updated ${date}`,
+          emptyTitle: "Coming soon",
+          emptyBody: "No public repositories found right now. Publish your first project and it will appear here automatically.",
+          syncReady: "auto-sync ready",
+          loadFail: "Unable to load repositories",
+          failTitle: "Temporary loading issue",
+          failBody: "GitHub API is currently unavailable. Try refreshing in a moment."
+        },
+        zh: {
+          pageTitle: "Louis Tang | 個人網站",
+          tagline: "個人網站",
+          heroTitle: "Louis Tang 用 AI 同代碼把想法做成產品。",
+          heroLead: "我專注建立實用 AI workflow、自動化工具，同有創意又可落地的網頁體驗。",
+          viewGithub: "查看 GitHub",
+          jumpRepos: "前往 Repositories",
+          aboutTitle: "關於我",
+          aboutBody: "我主打快速交付有用產品：AI agent、內容製作流程、同易維護網站。此頁會自動同步公開 repositories，方便合作夥伴追蹤最新進度。",
+          servicesTitle: "服務",
+          service1Title: "AI 自動化",
+          service1Body: "MCP 工作流、Prompt pipeline、同工具型 AI 助手。",
+          service2Title: "影片與創意技術",
+          service2Body: "腳本化剪輯、字幕流程、同社交媒體動態素材。",
+          service3Title: "網站體驗",
+          service3Body: "互動 microsite、活動頁面、同產品展示網站。",
+          repoTitle: "Repositories",
+          contactTitle: "聯絡方式",
+          contactGithubLabel: "GitHub",
+          contactEmailLabel: "Email",
+          footerText: "此頁會透過 GitHub API 自動更新。",
+          repoLoading: "載入 repositories 中...",
+          repoCount: (count) => `${count} 個公開 repo`,
+          repoNone: "暫時未有公開 repositories",
+          noDesc: "暫時未有描述。",
+          updatedOn: (date) => `更新於 ${date}`,
+          emptyTitle: "即將上線",
+          emptyBody: "目前未發現公開 repositories。當你發佈第一個專案後，這裡會自動顯示。",
+          syncReady: "已準備自動同步",
+          loadFail: "repositories 載入失敗",
+          failTitle: "暫時無法載入",
+          failBody: "GitHub API 目前不可用，稍後再重新整理。"
+        }
+      };
+
+      let currentLang = localStorage.getItem("siteLang") || "zh";
+
+      function t(key, ...args) {
+        const entry = translations[currentLang][key];
+        return typeof entry === "function" ? entry(...args) : entry;
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = currentLang === "zh" ? "zh-Hant" : "en";
+        document.title = t("pageTitle");
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          el.textContent = t(key);
+        });
+        langButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === currentLang);
+        });
+      }
+
+      function escapeHtml(text) {
+        return text
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function formatDate(dateString) {
+        return new Date(dateString).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      }
+
+      function renderEmpty() {
+        repoStatus.textContent = t("repoNone");
+        repoGrid.innerHTML = `
+          <article class="card repo">
+            <strong>${t("emptyTitle")}</strong>
+            <p class="muted">${t("emptyBody")}</p>
+            <div class="meta"><span class="pill">${t("syncReady")}</span></div>
+          </article>
+        `;
+      }
+
+      function renderRepos(repos) {
+        repoStatus.textContent = t("repoCount", repos.length);
+        repoGrid.innerHTML = repos
+          .map((repo) => {
+            const desc = repo.description ? escapeHtml(repo.description) : t("noDesc");
+            const lang = repo.language || "N/A";
+            const stars = repo.stargazers_count || 0;
+            const updated = formatDate(repo.updated_at);
+
+            return `
+              <article class="card repo">
+                <a class="repo-link" href="${repo.html_url}" target="_blank" rel="noreferrer">${escapeHtml(repo.name)}</a>
+                <p class="muted">${desc}</p>
+                <div class="meta">
+                  <span class="pill">${escapeHtml(lang)}</span>
+                  <span class="pill">★ ${stars}</span>
+                  <span class="pill">${t("updatedOn", updated)}</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      async function loadRepos() {
+        try {
+          repoStatus.textContent = t("repoLoading");
+          const response = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=12`);
+          if (!response.ok) throw new Error(`GitHub API status ${response.status}`);
+          const repos = await response.json();
+          if (!Array.isArray(repos) || repos.length === 0) {
+            renderEmpty();
+            return;
+          }
+          renderRepos(repos);
+        } catch (_error) {
+          repoStatus.textContent = t("loadFail");
+          repoGrid.innerHTML = `
+            <article class="card repo">
+              <strong>${t("failTitle")}</strong>
+              <p class="muted">${t("failBody")}</p>
+            </article>
+          `;
+        }
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLang = btn.getAttribute("data-lang-btn");
+          localStorage.setItem("siteLang", currentLang);
+          applyI18n();
+          loadRepos();
+        });
+      });
+
+      applyI18n();
+      loadRepos();
+    </script>
+  </body>
+</html>
