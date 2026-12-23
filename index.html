@@ -725,6 +725,84 @@
 
     }
 
+    @media (max-width: 759px) {
+      body {
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .app {
+        min-height: 100dvh;
+        grid-template-rows: auto auto auto;
+      }
+
+      .stage {
+        align-items: start;
+        padding-block: 4px 10px;
+      }
+
+      .card-wrap {
+        width: min(94vw, 430px);
+      }
+
+      .card-shell {
+        min-height: min(78dvh, 620px);
+      }
+
+      .cover-left svg {
+        width: min(46vw, 178px);
+        height: auto;
+      }
+
+      .cover-tree {
+        display: none;
+      }
+
+      .cover h1 {
+        font-size: clamp(2rem, 11vw, 2.6rem);
+      }
+
+      .card-shell.stage-cover .shark {
+        width: 108px;
+        top: auto;
+        bottom: 92px;
+        right: -14px;
+        opacity: .84;
+      }
+
+      .card-shell.stage-cover .shark-layer {
+        z-index: 1;
+      }
+
+      .card-shell.stage-quiz .shark {
+        width: 92px;
+        top: 8px;
+        right: 2px;
+        opacity: .78;
+      }
+
+      .quiz,
+      .finale {
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .card-shell.stage-finale .shark {
+        width: 120px;
+        top: 10px;
+        right: 6px;
+        opacity: .8;
+      }
+
+      .card-shell.stage-finale .view.finale {
+        padding-top: 96px;
+      }
+
+      .secret-msg {
+        max-width: 56%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
